@@ -78,6 +78,17 @@ aside{grid-area:side;background:#fff;color:var(--navy);display:flex;flex-directi
 </style>
 </head>
 <body>
+<style>
+#droptray{display:none;position:absolute;left:8px;right:8px;bottom:8px;height:112px;z-index:2;pointer-events:none;border-radius:18px;border:3px dashed #08125a;background:linear-gradient(135deg,#f4f8fd,#b9c8da);color:#08125a;text-align:center;padding:10px 8px;box-shadow:0 6px 20px #000a;overflow:hidden}
+#droptray b{display:block;font-size:16px}#droptray em{font-style:normal;color:#0b50dc}
+#dropped{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}#dropped span{background:#fff;border-radius:10px;padding:2px 7px;font-size:11px;font-weight:700}
+#droptray.hot{background:#ffe63c;border-style:solid}
+body.picking #droptray{display:block}
+body.picking #recenter{bottom:128px}
+@media(max-width:760px),(pointer:coarse){#tray{display:none}}
+@media(max-width:760px){#app{grid-template-columns:minmax(0,1fr)}header>div{min-width:0}header{gap:8px;padding:6px 8px}.stats span{padding:4px 7px}#tools{gap:6px;padding:6px}.tool{flex:1;width:auto;min-width:0}}
+@media(pointer:coarse) and (max-height:500px){#droptray{height:70px;padding:6px}#dropped{display:none}body.picking #recenter{bottom:86px}}
+</style>
 <div id="loading" style="position:fixed;inset:0;z-index:50;background:#06121f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px">
  <div style="width:54px;height:54px;border-radius:50%;border:6px solid #2b4a6e;border-top-color:#ffe63c;animation:spin 1s linear infinite"></div>
  <b style="font-size:20px">Preparing your dissection bench…</b><span style="color:#9db8e0">BME202 Lab 9</span>
@@ -89,7 +100,7 @@ aside{grid-area:side;background:#fff;color:var(--navy);display:flex;flex-directi
   <div><small>BME202 – Foundations of Biology &amp; Cell Biology</small><h1>Lab 9: Dissect the Egyptian Toad</h1></div>
   <div class="stats"><span id="time">⏱ 0:00</span><span id="errs">✖ 0</span></div>
  </header>
- <div id="stage"><canvas id="cv"></canvas><svg id="ov"></svg><div id="tags"></div><button class="btn" id="recenter">⌖ Reset view</button><div id="chips"></div><div id="toast"></div></div>
+ <div id="stage"><canvas id="cv"></canvas><svg id="ov"></svg><div id="tags"></div><button class="btn" id="recenter">⌖ Reset view</button><div id="chips"></div><div id="droptray"><b>🧫 Drag the organ HERE &nbsp;<em id="dropn">0 / 8</em></b><div id="dropped"></div></div><div id="toast"></div></div>
  <div id="tools"></div>
  <aside>
   <div class="card"><div id="stepNo"></div><h2 id="stepTitle"></h2><div id="stepText"></div><div id="bar"><i></i></div></div>
